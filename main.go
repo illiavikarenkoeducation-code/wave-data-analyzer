@@ -4,6 +4,9 @@ import (
 	"flag"
 	"fmt"
 	"github.com/compilyator/VNTU_GoLang/labs/Lab2Data/waves"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/analyzer"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/dataset"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/report"
 	"io"
 	"os"
 	"path/filepath"
@@ -11,9 +14,6 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
-	"wave-data-analyzer/analyzer"
-	"wave-data-analyzer/dataset"
-	"wave-data-analyzer/report"
 )
 
 const version = "1.1.0"

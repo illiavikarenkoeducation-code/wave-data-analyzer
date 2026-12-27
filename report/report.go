@@ -3,10 +3,10 @@ package report
 import (
 	"bytes"
 	"embed"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/analyzer"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/dataset"
 	"html/template"
 	"time"
-	"wave-data-analyzer/analyzer"
-	"wave-data-analyzer/dataset"
 )
 
 //go:embed report.html

@@ -4,10 +4,10 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/analyzer"
 	"io"
 	"os"
 	"time"
-	"wave-data-analyzer/analyzer"
 )
 
 const Limit = 1 << 20

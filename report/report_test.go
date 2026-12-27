@@ -2,12 +2,12 @@ package report
 
 import (
 	"bytes"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/analyzer"
+	"github.com/illiavikarenkoeducation-code/wave-data-analyzer/dataset"
 	"html/template"
 	"strings"
 	"testing"
 	"time"
-	"wave-data-analyzer/analyzer"
-	"wave-data-analyzer/dataset"
 )
 
 func TestEscaping(t *testing.T) {

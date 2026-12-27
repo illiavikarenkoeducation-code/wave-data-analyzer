@@ -1,4 +1,4 @@
-module wave-data-analyzer
+module github.com/illiavikarenkoeducation-code/wave-data-analyzer
 
 go 1.25.1
 
