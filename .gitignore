@@ -1,0 +1,12 @@
+
+# Local build and editor files
+hello
+wave-cli
+wave3
+wave-data-analyzer
+*.exe
+*.test
+*.out
+.env
+.vscode/
+.DS_Store

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звіт про висоту хвиль</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f8;color:#183341;font:16px/1.5 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:24px}header,section{background:white;border:1px solid #c7dce3;border-radius:12px;padding:20px;margin:16px 0;overflow-wrap:anywhere}header{background:#12394b;color:white}h1,h2{line-height:1.2} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.card{background:#e0f0f4;padding:14px;border-radius:8px}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid #c7dce3;padding:8px}caption{text-align:left;font-weight:bold}.scroll{overflow-x:auto}p{margin:.5em 0}@media print{body{background:white}section{break-inside:avoid}}
+</style></head><body><main>
+<header><h1>Аналіз висоти хвиль</h1><p>Варіант 5 · {{.File.Subject}}</p></header>
+<section><h2>Відомості про набір</h2><p>Джерело: {{.File.Source}} · Режим: {{.Mode}}</p>
+<p>Отримано: {{.File.Obtained.Format "2006-01-02T15:04:05Z07:00"}}</p>
+<p>Звіт створено: {{.Created.Format "2006-01-02T15:04:05Z07:00"}}</p></section>
+<section><h2>Статистика висоти</h2><div class="cards">
+<div class="card">Кількість<br><strong>{{.Result.Count}}</strong></div>
+<div class="card">Сума<br><strong>{{printf "%.2f" .Result.Sum}} м</strong></div>
+<div class="card">Мінімум<br><strong>{{printf "%.2f" .Result.Min}} м</strong></div>
+<div class="card">Максимум<br><strong>{{printf "%.2f" .Result.Max}} м</strong></div>
+<div class="card">Середнє<br><strong>{{printf "%.2f" .Result.Mean}} м</strong></div></div>
+<p>Середнє дорівнює сумі, поділеній на кількість. Показано два десяткові знаки.</p></section>
+<section><h2>Категорії</h2><table><tr><th>Категорія</th><th>Кількість</th></tr>
+{{range .Result.Categories}}<tr><td>{{.Name}}</td><td>{{.Count}}</td></tr>{{end}}</table></section>
+<section><h2>Повтори</h2>{{if .Result.Repeats}}<table><tr><th>Висота, м</th><th>Частота</th></tr>{{range .Result.Repeats}}<tr><td>{{.Value}}</td><td>{{.Count}}</td></tr>{{end}}</table>{{else}}<p>Повторів немає.</p>{{end}}</section>
+<section><h2>Вихідні значення</h2><table><tr><th>Позиція</th><th>Висота, м</th></tr>
+{{range $i,$v:=.File.Values}}<tr><td>{{$i}}</td><td>{{$v}}</td></tr>{{end}}</table><p>Індексація починається з нуля. Категорії визначаються за межами 0,5, 2 і 5 м.</p></section>
+</main></body></html>

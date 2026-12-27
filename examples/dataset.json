@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "variant": 5,
+  "sea_area": "Black Sea",
+  "unit": "m",
+  "heights": [
+    11.1,
+    3.4,
+    8.8,
+    5.2,
+    0.2,
+    1.1,
+    9.3,
+    1.1,
+    7.8,
+    9
+  ],
+  "source": "waves",
+  "obtained_at": "2026-12-26T14:06:58.910393Z",
+  "seed": 42
+}
