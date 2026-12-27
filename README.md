@@ -23,3 +23,14 @@ go run . -- analyze --mode offline --input new-data.json --report new-offline.ht
 ## Перевірка проєкту
 
 З каталогу проєкту виконайте `go test ./...` та `go vet ./...`. Для відтворюваного прикладу використайте `--seed 42`. Приклад JSON і звіти online/offline розміщено в каталозі `examples`.
+
+### Приклади очікуваної відмови
+
+`examples/invalid/invalid-metadata.json` має непідтримувану версію схеми, а
+`examples/invalid/invalid-json.json` містить незавершений JSON. Обидва файли
+мають бути відхилені в режимі offline.
+
+```sh
+go run . -- analyze --mode offline --input examples/invalid/invalid-metadata.json
+go run . -- analyze --mode offline --input examples/invalid/invalid-json.json
+```
