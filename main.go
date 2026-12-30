@@ -21,8 +21,8 @@ const version = "1.1.0"
 func help(w io.Writer) {
 	fmt.Fprintln(w, "wave-data-analyzer — варіант 5")
 	fmt.Fprintln(w, "Команди: analyze, help, version")
-	fmt.Fprintln(w, "analyze [--mode online|offline] [--count 5..100 --subject TEXT] [--seed N] [--save NEW.json] [--input dataset.json] [--report NEW.html]")
-	fmt.Fprintln(w, "Online за замовчуванням. Offline читає JSON. Наявні файли не перезаписуються.")
+	fmt.Fprintln(w, "analyze [--mode online|offline] [--count 5..100 --subject TEXT] [--seed N] [--save NEW.json] [--input dataset.json] [--report NEW.html] [--json-report NEW.json]")
+	fmt.Fprintln(w, "Online за замовчуванням. Offline читає JSON і підтримує --json-report для хвиль понад 5 м. Наявні файли не перезаписуються.")
 }
 
 type sourceFunc func(int, string, *int64) ([]float64, error)
@@ -73,6 +73,7 @@ func runWithSource(args []string, out, errout io.Writer, source sourceFunc) int 
 	input := fs.String("input", "dataset.json", "вхідний JSON")
 	save := fs.String("save", "", "новий JSON")
 	html := fs.String("report", "", "новий HTML")
+	jsonReport := fs.String("json-report", "", "шлях до нового JSON-звіту (offline)")
 	if err := fs.Parse(args[1:]); err != nil {
 		if err == flag.ErrHelp {
 			return 0
@@ -86,12 +87,15 @@ func runWithSource(args []string, out, errout io.Writer, source sourceFunc) int 
 	if fs.NArg() != 0 || (*mode != "online" && *mode != "offline") {
 		return bad("Невідомий режим або зайві аргументи")
 	}
-	for _, p := range []struct{ key, val string }{{"input", *input}, {"save", *save}, {"report", *html}} {
+	for _, p := range []struct{ key, val string }{{"input", *input}, {"save", *save}, {"report", *html}, {"json-report", *jsonReport}} {
 		if seen[p.key] && strings.TrimSpace(p.val) == "" {
 			return bad("Порожній шлях: " + p.key)
 		}
 	}
 	if *mode == "online" {
+		if seen["json-report"] {
+			return bad("--json-report доступний лише в режимі offline")
+		}
 		*subject = strings.TrimSpace(*subject)
 		if seen["input"] || !seen["count"] || !seen["subject"] || *count < 5 || *count > 100 || *subject == "" || utf8.RuneCountInString(*subject) > 100 {
 			return bad("Online потребує count 5–100 і subject до 100 символів; input заборонено")
@@ -99,8 +103,12 @@ func runWithSource(args []string, out, errout io.Writer, source sourceFunc) int 
 	} else if seen["count"] || seen["subject"] || seen["seed"] || seen["save"] {
 		return bad("Offline забороняє count, subject, seed, save")
 	}
-	if seen["save"] && seen["report"] {
-		a, e := filepath.Abs(*save)
+	jsonPath := *save
+	if seen["json-report"] {
+		jsonPath = *jsonReport
+	}
+	if jsonPath != "" && seen["report"] {
+		a, e := filepath.Abs(jsonPath)
 		if e != nil {
 			return fail(e)
 		}
@@ -162,11 +170,17 @@ func runWithSource(args []string, out, errout io.Writer, source sourceFunc) int 
 			return fail(err)
 		}
 	}
-	if seen["save"] {
-		if err = dataset.WriteNew(*save, jb); err != nil {
+	if seen["json-report"] {
+		jb, err = report.HighWaves(d)
+		if err != nil {
 			return fail(err)
 		}
-		fmt.Fprintln(out, "Збережено JSON:", *save)
+	}
+	if jsonPath != "" {
+		if err = dataset.WriteNew(jsonPath, jb); err != nil {
+			return fail(err)
+		}
+		fmt.Fprintln(out, "Збережено JSON:", jsonPath)
 	}
 	if seen["report"] {
 		if err = dataset.WriteNew(*html, hb); err != nil {
