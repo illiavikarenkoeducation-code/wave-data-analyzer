@@ -3,6 +3,7 @@ package analyzer
 import (
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -23,6 +24,7 @@ type Category struct {
 type Result struct {
 	Count               int
 	Sum, Min, Max, Mean float64
+	Median              float64
 	Categories          []Category
 	Repeats             []Repeat
 }
@@ -85,6 +87,13 @@ func Analyze(d Dataset) (Result, error) {
 			r.Repeats = append(r.Repeats, Repeat{h, freq[h]})
 		}
 		seen[h] = true
+	}
+	// NewDataset створив копію, тому порядок вимірювань у d не зміниться.
+	slices.Sort(v)
+	mid := len(v) / 2
+	r.Median = v[mid]
+	if len(v)%2 == 0 {
+		r.Median = (v[mid-1] + v[mid]) / 2
 	}
 	return r, nil
 }

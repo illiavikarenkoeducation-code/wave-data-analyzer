@@ -95,6 +95,7 @@ func run(args []string, out, errout io.Writer) int {
 }
 func printAnalysis(w io.Writer, d analyzer.Dataset, r analyzer.Result) {
 	fmt.Fprintf(w, "Акваторія: %s\nВисоти (м): %v\nКількість: %d\nСума: %.2f\nМінімум: %.2f\nМаксимум: %.2f\nСереднє: %.2f\n", d.Subject, d.Values, r.Count, r.Sum, r.Min, r.Max, r.Mean)
+	fmt.Fprintf(w, "Медіана: %.2f\n", r.Median)
 	for _, c := range r.Categories {
 		fmt.Fprintf(w, "%s: %d\n", c.Name, c.Count)
 	}
